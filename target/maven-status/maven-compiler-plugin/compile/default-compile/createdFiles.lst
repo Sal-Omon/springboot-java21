@@ -1,2 +1,5 @@
-src\main\java\com\EntryPoint\controller\UserController.class
-src\main\java\com\EntryPoint\Application.class
+com\EntryPoint\controller\UserController.class
+com\EntryPoint\model\User.class
+com\EntryPoint\Application.class
+com\EntryPoint\service\UserService.class
+com\EntryPoint\controller\HomeController.class

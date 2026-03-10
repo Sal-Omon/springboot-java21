@@ -1,33 +1,44 @@
-package src.main.java.com.EntryPoint.controller;
+package com.EntryPoint.controller;
 
+import com.EntryPoint.model.User;
+import com.EntryPoint.service.UserService;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
 
-    @GetMapping
-    public String getAllUsers() {
-        return "Getting all users";
-    }
+    @Autowired
+    public UserService userService;
 
     @GetMapping
-    public String getUserById(@PathVariable String id) {
-        return "Getting user with id: " + id;
+    public List<User> getAllUsers() {
+        return userService.getAllUsers();
+    }
+
+    @GetMapping("/{id}")
+    public User getUserById(@PathVariable String id) {
+        return userService.getUserById(id);
     }
 
     @PostMapping
-    public String createUser(@RequestBody String userdata) {
-        return "User created successfully " + userdata;
+    public User createUser(@RequestBody User user) {
+        return userService.createUser(user);
     }
 
-    @PutMapping
-    public String updateUser(@PathVariable String id, @RequestBody String userdata) {
-        return "User with id: " + id + "updated successfully";
+    @PutMapping("/{id}")
+    public User updateUser(@PathVariable String id, @RequestBody User user) {
+        return userService.updateUser(id,user);
     }
 
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     public String deleteUser(@PathVariable String id) {
-        return "User with id: " + id + "deleted successfully";
+        if(userService.deleteUser(id)){
+            return "User with id: " + id + "deleted successfully";
+        }
+        return "User not found";
     }
 }
